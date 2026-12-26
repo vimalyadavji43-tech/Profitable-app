@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123d2b"><title>Profitable App</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f7f4;color:#17251c;font:15px Arial,sans-serif}.app{max-width:480px;margin:auto;background:#fff;min-height:100vh;padding-bottom:78px}
+header{background:linear-gradient(135deg,#123d2b,#16834d);color:white;padding:22px 18px;border-radius:0 0 20px 20px}.head{display:flex;justify-content:space-between;align-items:center}.brand{font-size:21px;font-weight:800}.demo{font-size:11px;background:#dff5e6;color:#145c32;padding:6px 9px;border-radius:18px;font-weight:bold}.sub{font-size:12px;color:#d9eee0;margin-top:8px}.bal{font-size:30px;font-weight:bold;margin-top:8px}
+main{padding:17px}.warning{background:#fff7df;border:1px solid #ecd58b;color:#6a5214;border-radius:11px;padding:11px;font-size:12px;line-height:1.5;margin-bottom:17px}
+h2{font-size:19px;margin:8px 0 13px}.muted{font-size:12px;color:#718078;line-height:1.5}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tile,.card{border:1px solid #e4ece6;background:#f8faf8;border-radius:13px;padding:14px}.tile span{font-size:12px;color:#718078}.tile b{display:block;font-size:21px;margin-top:8px}
+button{border:0;border-radius:10px;background:#16834d;color:#fff;padding:11px 13px;font-weight:bold;cursor:pointer}button:disabled{opacity:.45}.light{background:#e5f3e9;color:#17633a}.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.order{margin:10px 0}.menu{padding:14px 2px;border-bottom:1px solid #e7eee9;font-weight:600}
+input,select{width:100%;padding:12px;border:1px solid #ccd9d0;border-radius:9px;margin:7px 0 12px;font-size:15px}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(480px,100%);display:grid;grid-template-columns:repeat(5,1fr);background:white;border-top:1px solid #e4ece6;padding:7px 3px calc(7px + env(safe-area-inset-bottom))}
+nav button{background:transparent;color:#748178;font-size:11px;padding:7px 1px}nav button.active{background:#e8f4ec;color:#126d3a}nav span{display:block;font-size:18px;margin-bottom:3px}
+table{width:100%;border-collapse:collapse;font-size:12px}td,th{text-align:left;padding:9px 5px;border-bottom:1px solid #e4ece6}th{color:#65746a}
+footer{text-align:center;color:#8a978f;font-size:10px;padding:16px}
+</style></head><body><div class="app">
+<header><div class="head"><div class="brand">PROFITABLE APP</div><div class="demo">DEMO ONLY</div></div><div class="sub">Hindi • English | Green Edition</div><div class="sub">Demo wallet balance</div><div class="bal" id="balance">₹972.26</div></header>
+<main id="view"></main><footer>Prototype only · No real deposits, investments, crypto or payouts</footer>
+<nav>
+<button data-tab="Home" class="active"><span>⌂</span>Home</button><button data-tab="Buy RP"><span>Ⓡ</span>Buy RP</button><button data-tab="Sell RP"><span>⇧</span>Sell RP</button><button data-tab="Mine"><span>♙</span>Mine</button><button data-tab="Admin"><span>⚙</span>Admin</button>
+</nav></div>
+<script>
+let balance=972.26,tab='Home',received=[],requests=[
+{id:'WD-1001',user:'Demo User 01',amount:100,status:'Pending'},
+{id:'WD-1002',user:'Demo User 02',amount:250,status:'Pending'}
+];
+const orders=[100,200,285,300,350,110,188],money=n=>'₹'+Number(n).toFixed(2);
+function render(){
+document.getElementById('balance').textContent=money(balance);
+document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
+let v=document.getElementById('view');
+const warning='<div class="warning"><b>सुरक्षा सूचना:</b> यह केवल स्थानीय डेमो है। कोई असली जमा, निवेश, USDT, UPI भुगतान या निकासी नहीं होती। दिखाई गई रकम काल्पनिक है।</div>';
+if(tab==='Home')v.innerHTML=warning+`<h2>Today's Overview</h2><div class="grid">
+<div class="tile"><span>Buy Amount</span><b>₹5,037</b></div><div class="tile"><span>Sell Today</span><b>₹4,400</b></div>
+<div class="tile"><span>Total Revenue</span><b>₹181.11</b></div><div class="tile"><span>Wallet Balance</span><b>${money(balance)}</b></div></div>
+<div style="margin-top:20px"><h2>Tutorial</h2><div class="card"><b>Getting started</b><p class="muted">Tabs का उपयोग करके Home, Buy RP, Sell RP, Mine और Admin डेमो देखें।</p></div></div>`;
+if(tab==='Buy RP')v.innerHTML=warning+'<h2>Buy RP — Sample Orders</h2>'+orders.map((n,i)=>`<div class="card order row"><div><b>Order amount: ${money(n)}</b><p class="muted">Quantity: ${Math.round(n/5)} · Demo only</p></div><button ${received.includes(i)?'disabled':''} onclick="receive(${i})">${received.includes(i)?'Received':'Receive'}</button></div>`).join('');
+if(tab==='Sell RP')v.innerHTML=warning+`<h2>Sell RP / Withdrawal Demo</h2><div class="card"><div class="muted">Available demo balance</div><h2>${money(balance)}</h2><label>Amount (₹)</label><input id="withdrawAmount" type="number" min="1" placeholder="100"><button style="width:100%" onclick="withdraw()">Simulate withdrawal</button><p class="muted">यह केवल डेमो बैलेंस बदलता है। बैंक/UPI भुगतान नहीं होता।</p></div>`;
+if(tab==='Mine')v.innerHTML=warning+`<h2>My Account</h2><div class="card"><b>Demo User</b><p class="muted">Mobile: Not connected · Invite code: DEMO2026</p></div><div style="margin-top:14px">${['My Profile','My Team','Newbie Rewards','Payment App (demo)','Transaction History','Account Security','Online Support','FAQ'].map(x=>`<div class="menu">${x}　›</div>`).join('')}</div>`;
+if(tab==='Admin')v.innerHTML=warning+`<h2>Admin Panel — Preview</h2><div class="grid">
+<div class="tile"><span>Demo Users</span><b>24</b></div><div class="tile"><span>Sample Orders</span><b>${orders.length}</b></div>
+<div class="tile"><span>Pending Demo Requests</span><b>${requests.filter(x=>x.status==='Pending').length}</b></div><div class="tile"><span>Real Payments</span><b>Disabled</b></div></div>
+<div style="margin-top:18px"><h2>Demo withdrawal requests</h2><p class="muted">नीचे के रिकॉर्ड केवल उदाहरण हैं। Approve/Reject से कोई पैसा नहीं भेजा जाता।</p>
+${requests.map((r,i)=>`<div class="card order"><div class="row"><b>${r.id}</b><span class="muted">${r.status}</span></div><p class="muted">${r.user} · ${money(r.amount)}</p><div class="row"><button class="light" onclick="setStatus(${i},'Approved')">Mark approved</button><button onclick="setStatus(${i},'Rejected')">Reject</button></div></div>`).join('')}
+<div class="section"><h2>Admin controls</h2><div class="card muted">Production में admin login, role-based access, server-side authorization, audit log और encrypted database आवश्यक होंगे। इस preview में कोई वास्तविक admin authentication या backend नहीं है।</div></div></div>`;
+}
+function receive(i){if(!received.includes(i))received.push(i);render()}
+function withdraw(){let x=Number(document.getElementById('withdrawAmount').value);if(!Number.isFinite(x)||x<=0||x>balance){alert('सही डेमो राशि डालें।');return}balance-=x;alert('डेमो निकासी दर्ज हुई। कोई वास्तविक भुगतान नहीं हुआ।');render()}
+function setStatus(i,s){requests[i].status=s;render()}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{tab=b.dataset.tab;render()}));render();
+</script></body></html>

@@ -1,0 +1,18 @@
+APK BUILD GUIDE
+
+इस वातावरण में Android SDK और Gradle उपलब्ध नहीं हैं, इसलिए यहां से signed/valid APK compile नहीं किया जा सका।
+
+इस प्रोजेक्ट में GitHub Actions workflow जोड़ा गया है:
+.github/workflows/build-apk.yml
+
+GitHub से APK बनाने का तरीका:
+1. GitHub पर नया repository बनाएं।
+2. इस ZIP का पूरा project repository में upload करें।
+3. Actions tab खोलें और "Build Profitable App Demo APK" workflow चुनें।
+4. Run workflow दबाएं (या main branch पर push करें)।
+5. Build पूरा होने पर workflow run के Artifacts भाग से ProfitableApp-debug-apk डाउनलोड करें।
+
+वैकल्पिक: Android Studio में project खोलें, Gradle sync करें, फिर
+Build > Build Bundle(s) / APK(s) > Build APK(s) चुनें।
+
+यह केवल demo APK build करेगा; इसमें वास्तविक जमा, निवेश, USDT, UPI या payout सुविधा नहीं है।
