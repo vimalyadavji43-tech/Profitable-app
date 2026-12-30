@@ -49,3 +49,10 @@ jobs:
           cd "$PROJECT_DIR"
           gradle assembleDebug
 
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Profitable-App-APK
+          path: project/**/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
