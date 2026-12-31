@@ -26,14 +26,18 @@ jobs:
           mkdir -p project
           unzip -o ProfitableApp_APK_Build_Ready.zip -d project
 
-      - name: Locate Android Project
+            - name: Locate Android Project
         run: |
-          FILE=$(find project -name settings.gradle -o -name settings.gradle.kts | grep '/dailyincome30/' | head -n 1)
+          echo "Available Gradle projects:"
+          find project \( -name settings.gradle -o -name settings.gradle.kts \) -print
+
+          FILE=$(find project \( -name settings.gradle -o -name settings.gradle.kts \) -print | head -n 1)
+
           if [ -z "$FILE" ]; then
-            echo "Android project not found"
-            find project -maxdepth 4 -type f
+            echo "Gradle project not found"
             exit 1
           fi
+
           echo "PROJECT_DIR=$(dirname "$FILE")" >> $GITHUB_ENV
 
       - name: Build APK
