@@ -1,6 +1,4 @@
 
-
-
 name: Build Profitable App APK
 
 on:
@@ -28,31 +26,24 @@ jobs:
           mkdir -p project
           unzip -o ProfitableApp_APK_Build_Ready.zip -d project
 
-      - name: Locate Gradle Project
+      - name: Locate Android Project
         run: |
-          FILE=$(find project -name settings.gradle -o -name settings.gradle.kts | head -n 1)
+          FILE=$(find project -name settings.gradle -o -name settings.gradle.kts | grep '/dailyincome30/' | head -n 1)
           if [ -z "$FILE" ]; then
-            echo "Gradle project not found"
+            echo "Android project not found"
+            find project -maxdepth 4 -type f
             exit 1
           fi
           echo "PROJECT_DIR=$(dirname "$FILE")" >> $GITHUB_ENV
-
-      
-      - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '8.9'
-
 
       - name: Build APK
         run: |
           cd "$PROJECT_DIR"
           gradle assembleDebug
 
-
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: Profitable-App-APK
-          path: project/**/build/outputs/apk/debug/*.apk
+          path: "**/build/outputs/apk/debug/*.apk"
           if-no-files-found: error
