@@ -1,5 +1,5 @@
 
-name: Build Android APK
+name: Build Profitable App APK
 
 on:
   workflow_dispatch:
@@ -10,7 +10,6 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -21,13 +20,30 @@ jobs:
           distribution: temurin
           java-version: '17'
 
+      - name: Extract Project
+        run: |
+          mkdir -p project
+          unzip -o ProfitableApp_APK_Build_Ready.zip -d project
+
+      - name: Find Gradle Project
+        run: |
+          echo "Searching Gradle files"
+          find project -type f \( -name settings.gradle -o -name settings.gradle.kts \)
+          FILE=$(find project -type f \( -name settings.gradle -o -name settings.gradle.kts \) | head -n 1)
+          if [ -z "$FILE" ]; then
+            echo "Gradle project not found"
+            exit 1
+          fi
+          echo "PROJECT_DIR=$(dirname "$FILE")" >> "$GITHUB_ENV"
+
       - name: Build APK
         run: |
-          chmod +x gradlew
-          ./gradlew assembleDebug
+          cd "$PROJECT_DIR"
+          gradle assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: Profitable-App-APK
-          path: app/build/outputs/apk/debug/*.apk
+          path: project/**/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
