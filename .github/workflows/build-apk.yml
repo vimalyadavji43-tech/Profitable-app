@@ -1,7 +1,7 @@
 
 name: Build Profitable App APK
 
-on:
+'on':
   workflow_dispatch:
   push:
     branches:
